@@ -1,6 +1,13 @@
 @inject('headContent', 'BookStack\Theming\CustomHtmlHeadContentProvider')
 {!! $headContent->forWeb() !!}
 
+<style nonce="{{ $cspNonce }}">
+{!! file_get_contents(theme_path('assets/google-sheet-integration.css')) !!}
+</style>
+<script nonce="{{ $cspNonce }}">
+{!! file_get_contents(theme_path('assets/google-sheet-integration.js')) !!}
+</script>
+
 @php
     $path = request()->path();
     $gsheetTarget = null;

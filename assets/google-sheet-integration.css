@@ -1,0 +1,90 @@
+/* ------------------------------------------
+   Hide unnecessary BookStack UI in fullscreen
+------------------------------------------- */
+body.sheet-fullscreen .tri-layout-left,
+body.sheet-fullscreen .tri-layout-right,
+body.sheet-fullscreen .footer,
+body.sheet-fullscreen .book-header,
+body.sheet-fullscreen .sidebar,
+body.sheet-fullscreen #sibling-navigation,
+body.sheet-fullscreen .comments-container,
+body.sheet-fullscreen .back-to-top {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  opacity: 0 !important;
+  position: absolute !important;
+}
+
+/* ------------------------------------------
+   Floating Buttons
+------------------------------------------- */
+#floating-btns {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px; /* spacing between buttons */
+  z-index: 9999;
+}
+
+.floating-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-primary, #4285f4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: filter 0.2s;
+  z-index: 9999;
+}
+
+.floating-btn:hover {
+  filter: brightness(0.85);
+}
+
+.floating-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+/* ------------------------------------------
+   Iframe Styles
+------------------------------------------- */
+.page-editor iframe[src*="docs.google.com/spreadsheets"] {
+  display: none !important;
+}
+
+body.sheet-fullscreen iframe[src*="docs.google.com/spreadsheets"] {
+  background-color: #fff;
+}
+
+/* ------------------------------------------
+   Header & Title Bar
+------------------------------------------- */
+body.sheet-fullscreen #header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+}
+
+#sheet-title-bar {
+  position: fixed;
+  top: var(--header-height, 60px); /* fallback if variable not defined */
+  width: 100%;
+  z-index: 990;
+  background-color: var(--body-background, #fff);
+  padding: 8px 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  font-weight: 500;
+  font-size: 1rem;
+}
