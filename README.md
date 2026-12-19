@@ -83,8 +83,6 @@ ALLOWED_IFRAME_SOURCES=https://docs.google.com
 
 With Docker, apply the change with `docker compose up -d`. A plain restart does **not** pick up new environment variables.
 
-### Step 5: Restart Docker
-
 ## Using it
 
 1. Open a book or chapter and click **New Sheet** in the right sidebar.
@@ -140,9 +138,3 @@ Your theme survives updates. If the **New Sheet** button disappears afterwards, 
 2. Delete the `keys` folder you created in Step 2.
 3. Remove the app's access at <https://myaccount.google.com/permissions>.
 4. Optionally delete the Google Cloud project.
-
----
-
-## License
-
-Add your license here (for example MIT).
