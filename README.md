@@ -71,41 +71,19 @@ docker exec -it <container> sh -c 'cd /config/www/themes/sheets && composer requ
 cd themes/sheets && composer require google/apiclient
 ```
 
-> Already have a custom theme? Copy the files into it and merge `custom-head.blade.php` by hand instead of replacing yours. Keep these two lines at the top of it, or your *Custom HTML Head Content* setting stops working:
->
-> ```
-> @inject('headContent', 'BookStack\Theming\CustomHtmlHeadContentProvider')
-> {!! $headContent->forWeb() !!}
-> ```
-
 ### Step 4: Add these settings
 
 In your `.env` file, or the `environment:` section of your Docker compose file:
 
 ```
-APP_THEME=custom
+APP_THEME=sheets
 APP_URL=https://YOUR-WIKI-DOMAIN
 ALLOWED_IFRAME_SOURCES=https://docs.google.com
 ```
 
 With Docker, apply the change with `docker compose up -d`. A plain restart does **not** pick up new environment variables.
 
-### Step 5: Clean up and refresh
-
-- If you used to load the sheet CSS/JS through **Settings → Customization → Custom HTML Head Content**, delete those lines. Otherwise you get duplicate buttons.
-- Clear BookStack's cache:
-
-```bash
-# Docker
-docker exec -u abc <container> php /config/www/artisan view:clear
-
-# Standard install
-php artisan view:clear
-```
-
-- Hard-refresh your browser (Ctrl+Shift+R).
-
----
+### Step 5: Restart Docker
 
 ## Using it
 
@@ -137,10 +115,9 @@ Floating buttons on a sheet page:
 
 | Problem | Fix |
 |---|---|
-| No button, and `/gsheet/create` gives a 404 | The theme isn't active. Check `APP_THEME=custom`, and recreate the container if you use Docker. |
+| No button, and `/gsheet/create` gives a 404 | The theme isn't active. Check `APP_THEME=sheets`, and recreate the container if you use Docker. |
 | Code text appears at the top of every page | A PHP file in the theme is missing `<?php` as its very first line. |
 | The header shows text like `@icon('books')` | Run the cache-clear command from Step 5 as the web user (`-u abc` on Docker). If it persists, delete the files in `storage/framework/views/` and clear again. |
-| Custom HTML Head Content stopped working | Add the two lines from the note in Step 3 to the top of `custom-head.blade.php`. |
 | Google says `redirect_uri_mismatch` | The redirect URI in Google must be exactly `APP_URL` + `/gsheet/callback`. Check `https` and spelling. |
 | Asked to log in to Google again after a week | The consent screen is still in "Testing". Set it to "In production". |
 | "Service Accounts do not have storage quota" | You created a service account key. Use the **Web application** OAuth client from Step 1. |
@@ -159,7 +136,7 @@ Your theme survives updates. If the **New Sheet** button disappears afterwards, 
 
 ## Uninstall
 
-1. Remove `APP_THEME=custom` (or delete the integration files from your theme).
+1. Remove `APP_THEME=sheets` (or delete the integration files from your theme).
 2. Delete the `keys` folder you created in Step 2.
 3. Remove the app's access at <https://myaccount.google.com/permissions>.
 4. Optionally delete the Google Cloud project.
